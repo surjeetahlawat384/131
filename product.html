@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f1f3f6;
+}
+.container{
+    max-width:1100px;
+    margin:20px auto;
+    background:#fff;
+    padding:20px;
+    display:flex;
+    gap:30px;
+}
+
+/* LEFT IMAGE */
+.product-images{
+    width:45%;
+}
+.product-images img{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:4px;
+}
+
+/* RIGHT INFO */
+.product-details{
+    width:55%;
+}
+.product-details h1{
+    font-size:24px;
+    margin-bottom:10px;
+}
+.rating{
+    color:#388e3c;
+    font-size:14px;
+    margin-bottom:10px;
+}
+.price{
+    font-size:28px;
+    color:#212121;
+    font-weight:bold;
+}
+.mrp{
+    text-decoration:line-through;
+    color:#878787;
+    font-size:16px;
+    margin-left:10px;
+}
+.offer{
+    color:#388e3c;
+    font-size:16px;
+    margin-top:5px;
+}
+
+.features{
+    margin:20px 0;
+}
+.features li{
+    margin-bottom:6px;
+}
+
+.qty-box{
+    margin:15px 0;
+}
+.qty-box input{
+    width:60px;
+    padding:5px;
+}
+
+/* BUTTONS */
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+.buy-btn{
+    background:#ff9f00;
+    border:none;
+    padding:14px 30px;
+    font-size:16px;
+    cursor:pointer;
+}
+.whatsapp-btn{
+    background:#25D366;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+    .product-images,
+    .product-details{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="product-images">
+        <img id="productImage">
+    </div>
+
+    <!-- RIGHT -->
+    <div class="product-details">
+        <h1 id="productTitle"></h1>
+
+       <div class="price">
+            <span id="productPrice"></span>
+            <span class="mrp" id="mrp"></span>
+        </div>
+        <div class="offer">Special price available</div>
+
+        <ul class="features">
+            <li>✔ Handmade Premium Quality Rug</li>
+            <li>✔ Soft & Durable Fabric</li>
+            <li>✔ Made to Order (5–10 Days)</li>
+            <li>✔ Easy Return Available</li>
+            
+        </ul>
+
+        <div class="buttons">
+            <button class="buy-btn" onclick="goCheckout()">BUY NOW</button>
+           
+        </div>
+    </div>
+
+</div>
+
+<script>
+const products = {
+  JR001:{
+    name:"STYLE JR001 – Handmade Round Rug",
+    price:8999,
+    mrp:11999,
+    img:"image/white-black-round-rug-jpg.jpg"
+  },
+  JR002:{
+    name:"STYLE JR002 – Designer Rug",
+    price:12950,
+    mrp:15999,
+    img:"image/ivory-red-green-round-rug-jpg.webp"
+  },
+  JR003:{
+    name:"STYLE JR003 – Premium Wool Rug",
+    price:9900,
+    mrp:12999,
+    img:"image/ivory-hand-tufted-rug_jpg.webp"
+  },
+  JR004:{
+    name:"STYLE JR004 – Luxury Rug",
+    price:15000,
+    mrp:18999,
+    img:"image/ivory-and-black-hand-tufted-rug_jpg.webp"
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+const p = products[id];
+
+document.getElementById("productTitle").innerText = p.name;
+document.getElementById("productPrice").innerText = "₹" + p.price;
+document.getElementById("mrp").innerText = "₹" + p.mrp;
+document.getElementById("productImage").src = p.img;
+
+
+
+function goCheckout(){
+    window.location.href = "checkout.html?id=" + id;
+}
+
+</script>
+
+</body>
+</html>

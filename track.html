@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Track Your Order</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#f4f4f4}
+.box{
+  max-width:420px;
+  margin:60px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  text-align:center
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  font-size:16px
+}
+button{
+  background:#25D366;
+  color:#fff;
+  border:none;
+  padding:12px;
+  width:100%;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer
+}
+.note{
+  font-size:12px;
+  color:#666;
+  margin-top:10px}
+.nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; }
+             .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);}
+
+        
+</style>
+</head>
+<body>
+    <div class="nav-container">
+            <a href="#" class="logo">LuxeStore</a>
+            
+            <div class="nav-icons">
+                <span>🔍</span>
+            </div>
+        </div>
+
+<div class="box">
+  <h2>Track Your Order 🚚</h2>
+
+  <input id="awb" placeholder="Enter Tracking / AWB Number">
+
+  <button onclick="trackOrder()">Track Order</button>
+
+  <div class="note">
+    Tracking is securely powered by our delivery partner
+  </div>
+</div>
+
+<script>
+function trackOrder(){
+  let awb = document.getElementById("awb").value.trim();
+  if(awb === ""){
+    alert("Tracking ID daaliye");
+    return;
+  }
+
+  // Shiprocket official tracking
+  let shiprocketURL = "https://shiprocket.co/tracking/" + awb;
+  window.open(shiprocketURL, "_blank");
+}
+</script>
+
+</body>
+</html>
+

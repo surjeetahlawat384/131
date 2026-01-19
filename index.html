@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStore | Modern E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+<body>
+    <div class="moving-text-container">
+  <div class="moving-text">
+    Order your favorite products cen be easily on WhatsApp – fast, simple, and delivered to you!😄 with 100% trusted
+  </div>
+</div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">LuxeStore</a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Shop</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <span>🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>New Season Arrivals</h1>
+            <p>Discover beautifully handcrafted rugs made with care, quality materials, and timeless designs. Each rug is created to add warmth, comfort, and elegance to your space.</p>
+            <a href="#" class="btn">Shope Now</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <img src="image/brown-hand-tufted-area-rug_jpg.webp" alt="Women">
+                <div class="category-overlay">
+                    <h3>woolen rug's</h3>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="image/ChatGPTImageJun26_2025_11_29_23AM.webp" alt="Men">
+                <div class="category-overlay">
+                    <h3>3d tackchr</h3>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    <div class="some">
+        <h2>some susetion</h2>
+    </div>
+
+    <div class="products-grid">
+
+    <div class="product-card" data-id="JR001">
+        <img src="image/white-black-round-rug-jpg.jpg" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR001)</h3>
+            <p class="product-price">$89.99</p>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="JR002">
+        <img src="image/ivory-red-green-round-rug-jpg.webp" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR002)</h3>
+            <p class="product-price">$129.50</p>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="JR003">
+        <img src="image/ivory-hand-tufted-rug_jpg.webp" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR003)</h3>
+            <p class="product-price">$99.00</p>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="JR004">
+        <img src="image/ivory-and-black-hand-tufted-rug_jpg.webp" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR004)</h3>
+            <p class="product-price">$150.00</p>
+        </div>
+    </div>
+
+</div>
+<div class="more-products">
+    <li><a href="more product.html">more products</a></li>
+</div>
+
+
+
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-item">
+                <h3>🚚 Free Shipping</h3>
+                <p>On all orders over RS1000</p>
+            </div>
+            <div class="feature-item">
+                <h3>↩️ Easy Returns</h3>
+                <p>3 days money back guarantee</p>
+            </div>
+            <div class="feature-item">
+                <h3>🔒 Secure Payment</h3>
+                <p>100% protected payments</p>
+            </div>
+            <div class="feature-item">
+                <h3>🎧 24/7 Support</h3>
+                <p>Dedicated support team</p>
+            </div>
+        </div>
+    </section><!-- WhatsApp Floating Menu -->
+<!-- WhatsApp Floating Chat -->
+<div id="wa-chat">
+  <div class="wa-popup" id="waPopup">
+    <p>👋 Hi! How can we help you?</p>
+    <textarea id="waMessage" placeholder="Type your message here..."></textarea>
+    <button onclick="sendWhatsApp()">Send on WhatsApp</button>
+  </div>
+
+  <div class="wa-btn" onclick="toggleWA()">
+    <img id="waIcon" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+  </div>
+</div>
+
+  
+  <script>
+function toggleWA() {
+  const options = document.getElementById("waOptions");
+  const icon = document.getElementById("waIcon");
+
+  if (options.style.display === "flex") {
+    options.style.display = "none";
+    icon.className = "fa-brands fa-whatsapp";
+  } else {
+    options.style.display = "flex";
+    icon.className = "fa-solid fa-xmark";
+  }
+}
+</script>
+<script>
+let open = false;
+const phoneNumber = "91XXXXXXXXXX"; // 👉 apna WhatsApp number daalo
+
+function toggleWA() {
+  const popup = document.getElementById("waPopup");
+  const icon = document.getElementById("waIcon");
+
+  open = !open;
+  popup.style.display = open ? "block" : "none";
+  icon.src = open
+    ? "https://cdn-icons-png.flaticon.com/512/1828/1828778.png"
+    : "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg";
+}
+
+function sendWhatsApp() {
+  const msg = document.getElementById("waMessage").value.trim();
+  if (!msg) {
+    alert("Please type a message");
+    return;
+  }
+
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
+</script>
+
+
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>our motive</h4>
+                <p>All our rugs are made to order with care and attention to detail. The production process usually takes 5–10 days to ensure the best quality and finishing for our customers.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <a href="track.html">order track</a>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Stay Connected</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 jagrog.Store. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+    document.querySelectorAll(".product-card").forEach(card => {
+    card.addEventListener("click", () => {
+        const id = card.getAttribute("data-id");
+        window.location.href = "product.html?id=" + id;
+});
+});
+</script>
+
+
+</body>
+</html>

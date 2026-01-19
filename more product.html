@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">LuxeStore</a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Shop</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <span>🔍</span>
+            </div>
+        </div>
+    </header>
+    <div class="products-grid">
+
+    <div class="product-card" data-id="JR001">
+        <img src="image/white-black-round-rug-jpg.jpg" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR001)</h3>
+            <p class="product-price">$89.99</p>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="JR002">
+        <img src="image/ivory-red-green-round-rug-jpg.webp" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR002)</h3>
+            <p class="product-price">$129.50</p>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="JR003">
+        <img src="image/ivory-hand-tufted-rug_jpg.webp" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR003)</h3>
+            <p class="product-price">$99.00</p>
+        </div>
+    </div>
+
+    <div class="product-card" data-id="JR004">
+        <img src="image/ivory-and-black-hand-tufted-rug_jpg.webp" class="product-img">
+        <div class="product-info">
+            <h3 class="product-title">STYLE (JR004)</h3>
+            <p class="product-price">$150.00</p>
+        </div>
+    </div>
+    <!-- WhatsApp Floating Menu -->
+<div class="wa-container">
+  <div class="wa-options" id="waOptions">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Seller" target="_blank">
+      🧑‍💼 Seller Chat
+    </a>
+    <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20make%20a%20complaint" target="_blank">
+      ⚠️ Make Complaints
+    </a>
+    <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20a%20custom%20design%20rug" target="_blank">
+      🎨 Custom Rug Order
+    </a>
+  </div>
+
+  <div class="wa-btn" onclick="toggleWA()">
+    <span id="waIcon">💬</span>
+  </div>
+</div><script>
+function toggleWA() {
+  const options = document.getElementById("waOptions");
+  const icon = document.getElementById("waIcon");
+
+  if (options.style.display === "flex") {
+    options.style.display = "none";
+    icon.className = "fa-brands fa-whatsapp";
+  } else {
+    options.style.display = "flex";
+    icon.className = "fa-solid fa-xmark";
+  }
+}
+</script>
+
+    <script>
+    document.querySelectorAll(".product-card").forEach(card => {
+    card.addEventListener("click", () => {
+        const id = card.getAttribute("data-id");
+        window.location.href = "product.html?id=" + id;
+    });
+});
+</script>
+</body>
+</html>
